@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-23T03:46:52+00:00",
+ "generated": "2026-12-16T16:15:09+00:00",
  "site": {
   "base": "https://artcog.github.io/guide/f3kpx7mq/app/",
   "bot": "imersivnybot",
@@ -37,6 +37,35 @@
   }
  },
  "materials": [
+  {
+   "title": "OpenUltron: голосовой помощник на компьютере",
+   "section": "agents",
+   "type": "гайд",
+   "kind": "guides",
+   "date": "2026-12-16",
+   "fromVideo": true,
+   "summary": "Бесплатный голосовой помощник для Windows. Открывает программы, читает почту и календарь, смотрит на экран. Понимает только английскую речь.",
+   "github": "https://github.com/codeWithNitish01/OpenUltron",
+   "quick": "Скопируй строку ниже и вставь её в Claude Code. Он сам пройдёт по инструкции автора проекта.",
+   "note": "Шар на рабочем столе и управление программами работают только в Windows 10 и 11. Сам OpenUltron бесплатный, Claude Code платный.",
+   "agent": "Установи OpenUltron по официальной инструкции https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/voice-assistant.md и запусти голосового помощника. Перед каждым шагом коротко говори, что делаешь, и жди моего «да». Отвечай по-русски.",
+   "files": [
+    {
+     "name": "openultron-steps.md",
+     "about": "Пять шагов и что важно знать",
+     "kind": "text"
+    }
+   ],
+   "tags": [
+    "openultron",
+    "голосовой помощник",
+    "claude code",
+    "windows"
+   ],
+   "pinTitle": "OpenUltron, бесплатный Альтрон на компьютере",
+   "cover": "cover.jpg",
+   "slug": "openultron"
+  },
   {
    "title": "Claude чинит Wi-Fi: полная инструкция",
    "section": "skills",
