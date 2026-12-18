@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T20:24:05+00:00",
+ "generated": "2026-12-18T19:21:54+00:00",
  "site": {
   "base": "https://artcog.github.io/guide/f3kpx7mq/app/",
   "bot": "imersivnybot",
@@ -37,6 +37,37 @@
   }
  },
  "materials": [
+  {
+   "title": "OpenSky. Управляй компьютером голосом",
+   "pinTitle": "OpenSky, бесплатный аналог Skydive",
+   "section": "agents",
+   "type": "гайд",
+   "kind": "guides",
+   "date": "2026-12-18",
+   "fromVideo": true,
+   "summary": "Скажи «Открой браузер» или «Прокрути вниз». OpenSky понимает простые команды на русском без подписки. Есть версии для Windows, Mac и Linux.",
+   "github": "https://github.com/saadkamal/opensky",
+   "quick": "Открой инструкцию ниже и скачай программу со страницы автора. Если пользуешься агентом на компьютере, можешь скопировать ему эту задачу.",
+   "note": "Облачная модель может получать снимки экрана и стоить денег. Для локального режима на Mac и Windows потребуется один раз скачать 1,9 ГБ.",
+   "agent": "Помоги мне установить OpenSky по инструкции автора https://github.com/saadkamal/opensky/blob/main/docs/languages/ru.md и проверить команду «Открой браузер». Определи мою систему, объясни разрешения и предложи локальный режим, если он доступен. Перед каждым шагом жди моего «да». Отвечай по-русски.",
+   "files": [
+    {
+     "name": "opensky-steps.md",
+     "about": "Скачать OpenSky, настроить русский язык и попробовать первую команду",
+     "kind": "text"
+    }
+   ],
+   "tags": [
+    "opensky",
+    "skydive",
+    "голосовое управление",
+    "windows",
+    "mac",
+    "linux"
+   ],
+   "cover": "cover.jpg",
+   "slug": "opensky"
+  },
   {
    "title": "career-ops: охотник за вакансиями на Claude Code",
    "section": "agents",
