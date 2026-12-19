@@ -1,0 +1,20 @@
+{
+  "title": "Виджеты от Claude: промпты и установка",
+  "pinTitle": "Виджеты на телефон от Claude",
+  "section": "agents",
+  "type": "промпты",
+  "kind": "guides",
+  "date": "2026-12-19",
+  "fromVideo": true,
+  "summary": "Четыре готовых промпта для виджетов на экран телефона. Утренняя сводка, траты за месяц, привычка и отсчёт до отпуска. Для айфона и андроида.",
+  "quick": "Скопируй промпт из файла ниже и отправь его в приложении Claude на телефоне. Как поставить виджет на экран, написано в шагах.",
+  "note": "Виджеты работают только на платных подписках Claude, начиная с Pro. Нужен айфон с iOS 26.4 или андроид 12 и новее.",
+  "files": [
+    {"name": "Утренняя сводка.txt", "url": "content/claude-widgets/prompt-day.txt", "about": "Встречи и три важных письма"},
+    {"name": "Траты за месяц.txt", "url": "content/claude-widgets/prompt-budget.txt", "about": "Впиши свою таблицу"},
+    {"name": "Привычка.txt", "url": "content/claude-widgets/prompt-habit.txt", "about": "Впиши свою привычку"},
+    {"name": "Отсчёт до отпуска.txt", "url": "content/claude-widgets/prompt-trip.txt", "about": "Впиши дату и город"},
+    {"name": "Шаги установки.md", "url": "content/claude-widgets/claude-widgets-steps.md", "about": "Айфон и андроид"}
+  ],
+  "tags": ["claude", "виджеты", "айфон", "андроид", "промпты"]
+}

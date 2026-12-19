@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T19:21:54+00:00",
+ "generated": "2026-12-19T17:32:17+00:00",
  "site": {
   "base": "https://artcog.github.io/guide/f3kpx7mq/app/",
   "bot": "imersivnybot",
@@ -37,6 +37,59 @@
   }
  },
  "materials": [
+  {
+   "title": "Виджеты от Claude: промпты и установка",
+   "pinTitle": "Виджеты на телефон от Claude",
+   "section": "agents",
+   "type": "промпты",
+   "kind": "guides",
+   "date": "2026-12-19",
+   "fromVideo": true,
+   "summary": "Четыре готовых промпта для виджетов на экран телефона. Утренняя сводка, траты за месяц, привычка и отсчёт до отпуска. Для айфона и андроида.",
+   "quick": "Скопируй промпт из файла ниже и отправь его в приложении Claude на телефоне. Как поставить виджет на экран, написано в шагах.",
+   "note": "Виджеты работают только на платных подписках Claude, начиная с Pro. Нужен айфон с iOS 26.4 или андроид 12 и новее.",
+   "files": [
+    {
+     "name": "Утренняя сводка.txt",
+     "url": "content/claude-widgets/prompt-day.txt",
+     "about": "Встречи и три важных письма",
+     "kind": "text"
+    },
+    {
+     "name": "Траты за месяц.txt",
+     "url": "content/claude-widgets/prompt-budget.txt",
+     "about": "Впиши свою таблицу",
+     "kind": "text"
+    },
+    {
+     "name": "Привычка.txt",
+     "url": "content/claude-widgets/prompt-habit.txt",
+     "about": "Впиши свою привычку",
+     "kind": "text"
+    },
+    {
+     "name": "Отсчёт до отпуска.txt",
+     "url": "content/claude-widgets/prompt-trip.txt",
+     "about": "Впиши дату и город",
+     "kind": "text"
+    },
+    {
+     "name": "Шаги установки.md",
+     "url": "content/claude-widgets/claude-widgets-steps.md",
+     "about": "Айфон и андроид",
+     "kind": "text"
+    }
+   ],
+   "tags": [
+    "claude",
+    "виджеты",
+    "айфон",
+    "андроид",
+    "промпты"
+   ],
+   "cover": "cover.jpg",
+   "slug": "claude-widgets"
+  },
   {
    "title": "OpenSky. Управляй компьютером голосом",
    "pinTitle": "OpenSky, бесплатный аналог Skydive",
