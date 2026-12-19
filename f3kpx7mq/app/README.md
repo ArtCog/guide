@@ -40,10 +40,9 @@ words are «база знаний» for the app and «гайд» for a material 
 
 The post links to the material as `https://t.me/imersivnybot?startapp=<slug>`.
 
-**Material for a post that is not out yet** (Arthur, 2026-10-17: materials appear only when the post goes out):
-push it ahead with `publishAt` = the post's time, or `draft: true` while the time is unknown. A held material is in
-no list, but its startapp link opens it, so Arthur can check it on his phone first and the post
-link works from its first second. When the post is out, add `post_url` and push again.
+**A material is listed as soon as it is ready** (Arthur, 2026-12-19): it waits for neither the Reel nor the post. Only when
+Arthur asks to hold one back: `draft: true` (until the field is removed and pushed) or `publishAt` (a known time). A held
+material is in no list, but its startapp link opens it. `post_url` is added after a post, if there is one.
 
 ## meta.json
 
