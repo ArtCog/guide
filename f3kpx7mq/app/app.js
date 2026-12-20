@@ -113,6 +113,17 @@ function copyText(text, msg) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
   else fallback();
 }
+// Every ``` block in a text gets its own copy button (Arthur, 2026-12-20). ```prompt is a prompt in plain words:
+// it wraps like text instead of scrolling like code (app.css, .copybox.prompt).
+function addCopyButtons(box) {
+  box.querySelectorAll('pre').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = pre.querySelector('code.language-prompt') ? 'copybox prompt' : 'copybox';
+    pre.replaceWith(wrap);
+    wrap.appendChild(pre);
+    wrap.insertAdjacentHTML('beforeend', `<button class="icon-btn" data-copyblock aria-label="Скопировать этот текст">${ic('copy')}</button>`);
+  });
+}
 function prefetchTexts(m) {
   (m.files || []).forEach((f, i) => {
     const key = `${m.slug}/${i}`;
@@ -276,7 +287,7 @@ function reader(slug, index) {
         TEXTS.set(key, text);
       }
       // only our own files from this repo are rendered; every other string on the page goes through esc()
-      if (box.isConnected) box.innerHTML = window.marked.parse(text.replace(/\r\n?/g, '\n'));
+      if (box.isConnected) { box.innerHTML = window.marked.parse(text.replace(/\r\n?/g, '\n')); addCopyButtons(box); }
     } catch (e) {
       if (box.isConnected) box.innerHTML = '<p class="empty">Файл не открылся. Попробуй скачать его кнопкой вверху.</p>';
     }
@@ -342,7 +353,7 @@ function startRoute() {
 
 // ---------- taps ----------
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-more],[data-recheck],[data-dl],[data-agent],[data-copyfile],[data-copylink],[data-open],[data-share],[data-ext],[data-tglink],[data-retry],[data-go]');
+  const t = e.target.closest('[data-more],[data-recheck],[data-dl],[data-agent],[data-copyfile],[data-copyblock],[data-copylink],[data-open],[data-share],[data-ext],[data-tglink],[data-retry],[data-go]');
   if (!t) return;
   if ('more' in t.dataset) { showAll = true; return render(); }
   if ('recheck' in t.dataset) {
@@ -374,6 +385,7 @@ document.addEventListener('click', (e) => {
       .then((text) => { TEXTS.set(t.dataset.copyfile, text); copyText(text, `${f.name} скопирован целиком`); })
       .catch(() => toast('Файл не загрузился. Проверь интернет'));
   }
+  if ('copyblock' in t.dataset) return copyText(t.closest('.copybox').querySelector('pre').textContent.trim(), 'Скопировано');
   if (t.dataset.copylink) return copyText(t.dataset.copylink, 'Ссылка скопирована');
   if (t.dataset.open) return openExternal(t.dataset.open);
   if (t.dataset.share) return share(bySlug(t.dataset.share));

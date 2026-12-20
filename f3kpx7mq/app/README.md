@@ -57,7 +57,7 @@ material is in no list, but its startapp link opens it. `post_url` is added afte
 | `new`, `clip` | no | no effect since 2026-11-20 (the «Новое» carousel is gone); kept in old metas |
 | `publishAt` | no | moment the post goes out, Berlin time with offset (`2026-10-18T10:00+02:00`); until then the material is in no list, from then on it appears by itself, no new push |
 | `draft` | no | `true`: in no list until the field is removed and pushed (post time not known yet) |
-| `files[]` | no | `name`, `about`, optional `url` (relative to this folder's app root, for files kept elsewhere on the site); `.md`/`.txt` open in the reader and can be copied |
+| `files[]` | no | `name`, `about`, optional `url` (relative to this folder's app root, for files kept elsewhere on the site); `.md`/`.txt` open in the reader and can be copied; inside `.md` every fenced block has its own copy button, a prompt in plain words goes into a ```` ```prompt ```` block |
 | `agentFile` | no | one of `files`: the line «Прочитай `public url` и проведи меня по шагам» is offered for Claude Code |
 | `agent` | no | own line for the agent instead (install commands) |
 | `github` | no | `https://github.com/...` of the original; a «GitHub» row on the material page and a chip on its card |
