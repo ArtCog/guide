@@ -124,6 +124,17 @@ function addCopyButtons(box) {
     wrap.insertAdjacentHTML('beforeend', `<button class="icon-btn" data-copyblock aria-label="Скопировать этот текст">${ic('copy')}</button>`);
   });
 }
+// A long list of prompts opens with a table of contents (Arthur, 2026-12-20). The hash is the route, so a tap scrolls
+// to the heading instead of following an #anchor.
+function addContents(box) {
+  const heads = [...box.querySelectorAll('h3')];
+  if (heads.length < 8 || box.querySelectorAll('.copybox.prompt').length < 8) return;
+  const toc = document.createElement('nav');
+  toc.className = 'toc';
+  toc.setAttribute('aria-label', 'Оглавление');
+  toc.innerHTML = heads.map((h, i) => `<button data-jump="${i}">${esc(h.textContent)}</button>`).join('');
+  box.insertBefore(toc, box.querySelector('h2, h3'));
+}
 function prefetchTexts(m) {
   (m.files || []).forEach((f, i) => {
     const key = `${m.slug}/${i}`;
@@ -287,7 +298,7 @@ function reader(slug, index) {
         TEXTS.set(key, text);
       }
       // only our own files from this repo are rendered; every other string on the page goes through esc()
-      if (box.isConnected) { box.innerHTML = window.marked.parse(text.replace(/\r\n?/g, '\n')); addCopyButtons(box); }
+      if (box.isConnected) { box.innerHTML = window.marked.parse(text.replace(/\r\n?/g, '\n')); addCopyButtons(box); addContents(box); }
     } catch (e) {
       if (box.isConnected) box.innerHTML = '<p class="empty">Файл не открылся. Попробуй скачать его кнопкой вверху.</p>';
     }
@@ -353,7 +364,7 @@ function startRoute() {
 
 // ---------- taps ----------
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-more],[data-recheck],[data-dl],[data-agent],[data-copyfile],[data-copyblock],[data-copylink],[data-open],[data-share],[data-ext],[data-tglink],[data-retry],[data-go]');
+  const t = e.target.closest('[data-more],[data-recheck],[data-dl],[data-agent],[data-copyfile],[data-copyblock],[data-jump],[data-copylink],[data-open],[data-share],[data-ext],[data-tglink],[data-retry],[data-go]');
   if (!t) return;
   if ('more' in t.dataset) { showAll = true; return render(); }
   if ('recheck' in t.dataset) {
@@ -385,6 +396,7 @@ document.addEventListener('click', (e) => {
       .then((text) => { TEXTS.set(t.dataset.copyfile, text); copyText(text, `${f.name} скопирован целиком`); })
       .catch(() => toast('Файл не загрузился. Проверь интернет'));
   }
+  if (t.dataset.jump) return document.querySelectorAll('#doc h3')[+t.dataset.jump].scrollIntoView({ behavior: 'smooth', block: 'start' });
   if ('copyblock' in t.dataset) return copyText(t.closest('.copybox').querySelector('pre').textContent.trim(), 'Скопировано');
   if (t.dataset.copylink) return copyText(t.dataset.copylink, 'Ссылка скопирована');
   if (t.dataset.open) return openExternal(t.dataset.open);

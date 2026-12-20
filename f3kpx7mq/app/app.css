@@ -95,6 +95,11 @@ svg.i { width: 1em; height: 1em; flex: none; }
 .reader code { font: 13.5px var(--mono); background: var(--surface); border-radius: 6px; padding: 2px 6px; overflow-wrap: anywhere; }
 .reader pre { background: var(--surface); border-radius: 16px; padding: 14px 16px; overflow-x: auto; }
 .reader pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; overflow-wrap: normal; }
+.toc { display: flex; flex-direction: column; background: var(--chip); border-radius: 16px; padding: 6px 16px; margin: 4px 0 8px; }
+.toc button { padding: 8px 0; font-size: 15px; line-height: 1.35; color: var(--link); }
+.toc button + button { border-top: 1px solid var(--line); }
+.toc button:active { opacity: .6; }
+.reader h3 { scroll-margin-top: 64px; }
 .copybox { position: relative; margin: 0 0 14px; }
 .reader .copybox pre { margin: 0; padding-right: 58px; min-height: 52px; }
 .copybox .icon-btn { position: absolute; top: 8px; right: 8px; background: var(--chip); }
