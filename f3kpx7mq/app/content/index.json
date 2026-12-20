@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T17:32:17+00:00",
+ "generated": "2026-12-20T14:47:16+00:00",
  "site": {
   "base": "https://artcog.github.io/guide/f3kpx7mq/app/",
   "bot": "imersivnybot",
@@ -37,6 +37,58 @@
   }
  },
  "materials": [
+  {
+   "title": "Фото в ChatGPT без чужого лица: промпт и ещё 50",
+   "pinTitle": "Промпт, который сохранит твоё лицо на фото",
+   "section": "agents",
+   "type": "промпты",
+   "kind": "guides",
+   "date": "2026-12-20",
+   "fromVideo": true,
+   "summary": "Промпт из ролика, который просит ChatGPT не менять твоё лицо. И ещё 50 готовых для портретов, старых снимков, гифок и фото товаров.",
+   "quick": "Скопируй промпт «Не меняй моё лицо», впиши свою правку и отправь в ChatGPT вместе с фото.",
+   "note": "Полной гарантии нет, ChatGPT иногда всё равно меняет детали. Начинай каждый раз с исходного фото.",
+   "files": [
+    {
+     "name": "Не меняй моё лицо.txt",
+     "url": "content/chatgpt-face/prompt-face.txt",
+     "about": "Промпт из ролика, подробная версия",
+     "kind": "text"
+    },
+    {
+     "name": "Люди и портреты.md",
+     "url": "content/chatgpt-face/prompts-people.md",
+     "about": "15 промптов, ретушь, фон, одежда",
+     "kind": "text"
+    },
+    {
+     "name": "Старые снимки, стили, гифки.md",
+     "url": "content/chatgpt-face/prompts-photos.md",
+     "about": "16 промптов",
+     "kind": "text"
+    },
+    {
+     "name": "Фото товаров.md",
+     "url": "content/chatgpt-face/prompts-goods.md",
+     "about": "19 промптов для объявлений и магазина",
+     "kind": "text"
+    },
+    {
+     "name": "Как пользоваться.md",
+     "url": "content/chatgpt-face/chatgpt-face-steps.md",
+     "about": "Пять шагов и что важно знать",
+     "kind": "text"
+    }
+   ],
+   "tags": [
+    "chatgpt",
+    "фото",
+    "промпты",
+    "ретушь"
+   ],
+   "cover": "cover.jpg",
+   "slug": "chatgpt-face"
+  },
   {
    "title": "Виджеты от Claude: промпты и установка",
    "pinTitle": "Виджеты на телефон от Claude",
