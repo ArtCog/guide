@@ -246,14 +246,18 @@ function material(slug) {
   ${about(m)}
   ${hasAgent(m) ? `<div class="sec"><span>Для агента</span><button data-agent="${m.slug}">Копировать</button></div>
   <div class="agent"><span class="cue">›</span> ${esc(agentLine(m))}</div>` : ''}
-  ${m.files && m.files.length ? `<div class="sec"><span>Файлы</span><span>${m.files.length}</span></div>
+  ${m.files && m.files.length ? `<div class="sec"><span>${esc(m.filesTitle || 'Файлы')}</span><span>${esc(m.filesCount || m.files.length)}</span></div>
   <div class="list">${m.files.map((f, i) => {
     const text = f.kind === 'text';
+    // A text opens as a page, so its row looks like one: an arrow, and a Russian name without .md/.txt. Before, it looked
+    // like a file to download and Arthur himself did not find the prompts inside (2026-12-21). Download is on the page.
+    const page = text && /[а-яё]/i.test(f.name);
+    const many = page && /\.md$/i.test(f.name); // a whole list is of no use in the clipboard
     return `<div class="row" ${text ? `data-go="#/m/${m.slug}/${i}" role="button" tabindex="0"` : ''}>
       <span class="fi ${esc(f.kind)}">${ic(fileIcon(f))}</span>
-      <span class="body"><span class="t">${esc(f.name)}</span><span class="s">${esc(f.about || '')}</span></span>
-      ${text ? `<button class="icon-btn" data-copyfile="${m.slug}/${i}" aria-label="Скопировать">${ic('copy')}</button>` : ''}
-      <a class="icon-btn" href="${esc(fileHref(m, f))}" download="${esc(f.name)}" data-dl="${m.slug}/${i}" aria-label="Скачать">${ic('download-simple')}</a></div>`;
+      <span class="body"><span class="${page ? 'tt' : 't'}">${esc(page ? f.name.replace(/\.(md|txt)$/i, '') : f.name)}</span><span class="s">${esc(f.about || '')}</span></span>
+      ${text && !many ? `<button class="icon-btn" data-copyfile="${m.slug}/${i}" aria-label="Скопировать">${ic('copy')}</button>` : ''}
+      ${text ? ic('caret-right') : `<a class="icon-btn" href="${esc(fileHref(m, f))}" download="${esc(f.name)}" data-dl="${m.slug}/${i}" aria-label="Скачать">${ic('download-simple')}</a>`}</div>`;
   }).join('')}</div>` : ''}
   ${site ? '' : moreGuides(m)}
   ${site ? `<div class="main"><button class="glass" data-open="${esc(m.url)}">Открыть сайт ${ic('arrow-up-right')}</button></div>`

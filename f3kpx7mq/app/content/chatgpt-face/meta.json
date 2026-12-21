@@ -9,12 +9,39 @@
   "summary": "Промпт из ролика, который просит ChatGPT не менять твоё лицо. И ещё 50 готовых для портретов, старых снимков, гифок и фото товаров.",
   "quick": "Скопируй промпт «Не меняй моё лицо», впиши свою правку и отправь в ChatGPT вместе с фото.",
   "note": "Полной гарантии нет, ChatGPT иногда всё равно меняет детали. Начинай каждый раз с исходного фото.",
+  "filesTitle": "Промпты",
+  "filesCount": "51",
   "files": [
-    {"name": "Не меняй моё лицо.txt", "url": "content/chatgpt-face/prompt-face.txt", "about": "Промпт из ролика, подробная версия"},
-    {"name": "Люди и портреты.md", "url": "content/chatgpt-face/prompts-people.md", "about": "15 промптов, ретушь, фон, одежда"},
-    {"name": "Старые снимки, стили, гифки.md", "url": "content/chatgpt-face/prompts-photos.md", "about": "16 промптов"},
-    {"name": "Фото товаров.md", "url": "content/chatgpt-face/prompts-goods.md", "about": "19 промптов для объявлений и магазина"},
-    {"name": "Как пользоваться.md", "url": "content/chatgpt-face/chatgpt-face-steps.md", "about": "Пять шагов и что важно знать"}
+    {
+      "name": "Не меняй моё лицо.txt",
+      "url": "content/chatgpt-face/prompt-face.txt",
+      "about": "Промпт из ролика"
+    },
+    {
+      "name": "Люди и портреты.md",
+      "url": "content/chatgpt-face/prompts-people.md",
+      "about": "Открой, внутри 15 промптов"
+    },
+    {
+      "name": "Старые снимки, стили, гифки.md",
+      "url": "content/chatgpt-face/prompts-photos.md",
+      "about": "Открой, внутри 16 промптов"
+    },
+    {
+      "name": "Фото товаров.md",
+      "url": "content/chatgpt-face/prompts-goods.md",
+      "about": "Открой, внутри 19 промптов"
+    },
+    {
+      "name": "Как пользоваться.md",
+      "url": "content/chatgpt-face/chatgpt-face-steps.md",
+      "about": "Пять шагов и что важно знать"
+    }
   ],
-  "tags": ["chatgpt", "фото", "промпты", "ретушь"]
+  "tags": [
+    "chatgpt",
+    "фото",
+    "промпты",
+    "ретушь"
+  ]
 }
