@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T14:20:17+00:00",
+ "generated": "2026-12-21T22:20:12+00:00",
  "site": {
   "base": "https://artcog.github.io/guide/f3kpx7mq/app/",
   "bot": "imersivnybot",
@@ -37,6 +37,35 @@
   }
  },
  "materials": [
+  {
+   "title": "Argus. Быстрый диспетчер задач для Windows",
+   "pinTitle": "Argus с инструкцией",
+   "section": "agents",
+   "type": "гайд",
+   "kind": "guides",
+   "date": "2026-12-21",
+   "fromVideo": true,
+   "summary": "Бесплатная программа вместо обычного диспетчера задач. Помнит нагрузку за 30 дней и показывает, что тормозило. Находит программу, которая не даёт удалить файл.",
+   "github": "https://github.com/Ray-lea/Argus",
+   "quick": "Скачай установщик с сайта автора argustask.com/download и запусти. Дальше по шагам ниже.",
+   "note": "Только для Windows 10 и 11. Касперский может принять замену диспетчера за троян. Что делать, написано в шагах.",
+   "files": [
+    {
+     "name": "Шаги.md",
+     "url": "content/argus/argus-steps.md",
+     "about": "Установить, найти виновника, вернуть обычный диспетчер",
+     "kind": "text"
+    }
+   ],
+   "tags": [
+    "argus",
+    "windows",
+    "диспетчер задач",
+    "программы"
+   ],
+   "cover": "cover.jpg",
+   "slug": "argus"
+  },
   {
    "title": "Уборка памяти Claude: промпт и шаги",
    "pinTitle": "Промпт для уборки памяти Claude",
