@@ -265,3 +265,20 @@ svg.i { width: 1em; height: 1em; flex: none; }
 :root { --card-edge: rgba(31, 36, 32, .16); --card-shadow: 0 1px 2px rgba(31, 36, 32, .06), 0 6px 18px rgba(31, 36, 32, .07); }
 .lead, .line, .grid .pic, .list, .about, .more { border: 1px solid var(--card-edge); box-shadow: var(--card-shadow); }
 .hero-media { border: 1px solid var(--card-edge); }
+
+/* the steps open on the guide's page (Arthur, 2026-12-25): big numbers, one card, the action of each step in bold */
+.steps { padding-top: 0; }
+.steps h2 { font-family: var(--ui); font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 28px 0 8px; }
+.reader.steps h2.steps-h { font-family: var(--display); font-size: 28px; font-weight: 500; margin: 26px 0 12px; }
+.steps > p:first-of-type { margin-bottom: 0; }
+.reader .steps-list { list-style: none; counter-reset: step; margin: 0 -2px 18px; padding: 4px 16px; border-radius: 22px; background: var(--chip); border: 1px solid var(--card-edge); box-shadow: var(--card-shadow); }
+.steps-list > li { counter-increment: step; position: relative; padding: 16px 0 16px 48px; line-height: 1.5; overflow-wrap: anywhere; }
+.reader .steps-list > li + li { margin-top: 0; border-top: 1px solid var(--line); }
+.steps-list > li::before { content: counter(step); position: absolute; left: 0; top: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--text); color: var(--page); display: grid; place-items: center; font-size: 17px; font-weight: 600; }
+.steps-list > li > strong:first-child { display: block; font-size: 17.5px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+.steps-h { scroll-margin-top: 64px; }
+.steps-list code { display: inline-block; max-width: 100%; padding: 0 6px; }
+.main[hidden] { display: none; }
+.main [data-steps] svg { transform: rotate(90deg); }
+.steps ul strong { font-weight: 600; }
+.steps .checked { font-size: 13px; line-height: 1.45; color: var(--hint); }

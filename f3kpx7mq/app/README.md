@@ -58,6 +58,7 @@ material is in no list, but its startapp link opens it. `post_url` is added afte
 | `publishAt` | no | moment the post goes out, Berlin time with offset (`2026-10-18T10:00+02:00`); until then the material is in no list, from then on it appears by itself, no new push |
 | `draft` | no | `true`: in no list until the field is removed and pushed (post time not known yet) |
 | `files[]` | no | `name`, `about`, optional `url` (relative to this folder's app root, for files kept elsewhere on the site); `.md`/`.txt` open in the reader and can be copied; inside `.md` every fenced block has its own copy button, a prompt in plain words goes into a ```` ```prompt ```` block; 8 or more prompts under `###` headings get a table of contents by themselves |
+| steps | no | a file named «Шаги….md» or `<slug>-steps.md` is no row in «Файлы»: it stands open on the material page (Arthur, 2026-12-25), its `## Шаги` list with big numbers, a glass button «К шагам» leads there. Start each step with its action in bold (`1. **Скачай программу.** …`), it becomes the step's heading. The «Сверено…» line goes to the end by itself. With steps the `quick` row is not shown |
 | `filesTitle`, `filesCount` | no | heading and number over the files instead of «Файлы» and the count, e.g. «Промпты», «51» |
 | `agentFile` | no | one of `files`: the line «Прочитай `public url` и проведи меня по шагам» is offered for Claude Code |
 | `agent` | no | own line for the agent instead (install commands) |

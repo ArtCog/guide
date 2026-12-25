@@ -36,6 +36,9 @@ const deepLink = (m) => `https://t.me/${SITE.bot}?startapp=${m.slug}`;
 const hasAgent = (m) => Boolean(m.agent || m.agentFile);
 const agentLine = (m) => m.agent || `Прочитай ${live(asset(m, m.agentFile))} и проведи меня по шагам. Где написано СПРОСИ, спроси меня.`;
 const appeared = (m) => Date.parse(m.publishAt || m.date); // newest first wherever materials are listed
+// Arthur 2026-12-25: a guide's steps were lost behind a row in «Файлы» at the very bottom. «Шаги….md» or <slug>-steps.md
+// now stands open on the guide's page with big numbers, and its row is gone from the files.
+const stepsIndex = (m) => (m.files || []).findIndex((f) => f.kind === 'text' && /^шаги.*\.md$|-steps\.md$/i.test(f.name));
 const pdfIndex = (m) => (m.files || []).findIndex((f) => f.kind === 'pdf'); // a guide's main file
 const fileIcon = (f) => (f.kind === 'text' ? 'file-text' : f.kind === 'pdf' ? 'file-pdf' : 'file-zip');
 // «Graphify: полная инструкция» → name «Graphify» (as said in the Reel)
@@ -172,7 +175,7 @@ const when = (m) => fmtDate((m.publishAt || m.date).slice(0, 10));
 const byNew = (a, b) => appeared(b) - appeared(a);
 const inTab = (t) => MATS.filter((m) => listed(m) && tabOf(m) === t).sort(byNew);
 const fresh = () => MATS.filter((m) => listed(m) && !isSite(m)).sort(byNew); // guides and skills together
-const kindOf = (m) => (tabOf(m) === TABS[2] ? (m.type === 'скилл' ? 'Скилл' : 'Плагин') : pdfIndex(m) >= 0 ? 'Гайд · PDF' : 'Гайд для агента');
+const kindOf = (m) => (tabOf(m) === TABS[2] ? (m.type === 'скилл' ? 'Скилл' : 'Плагин') : pdfIndex(m) >= 0 ? 'Гайд · PDF' : stepsIndex(m) >= 0 && !hasAgent(m) ? 'Гайд по шагам' : 'Гайд для агента');
 const newLabel = (m) => (tabOf(m) === TABS[2] ? 'Новый скилл' : 'Новый гайд');
 const label = (m) => (isSite(m) ? m.title : nameOf(m));
 const go1 = (m) => `data-go="#/m/${m.slug}" role="button" tabindex="0"`;
@@ -235,6 +238,8 @@ function material(slug) {
   const m = bySlug(slug);
   if (!m) return notFound();
   const site = isSite(m);
+  const steps = stepsIndex(m);
+  const rows = (m.files || []).map((f, i) => [f, i]).filter(([, i]) => i !== steps); // the index stays the file's own
   prefetchTexts(m);
   return `
   <div class="nav"><button class="back" data-go="${backOf(m).hash}">${ic('caret-left')}${backOf(m).title}</button>
@@ -246,8 +251,8 @@ function material(slug) {
   ${about(m)}
   ${hasAgent(m) ? `<div class="sec"><span>Для агента</span><button data-agent="${m.slug}">Копировать</button></div>
   <div class="agent"><span class="cue">›</span> ${esc(agentLine(m))}</div>` : ''}
-  ${m.files && m.files.length ? `<div class="sec"><span>${esc(m.filesTitle || 'Файлы')}</span><span>${esc(m.filesCount || m.files.length)}</span></div>
-  <div class="list">${m.files.map((f, i) => {
+  ${rows.length ? `<div class="sec"><span>${esc(m.filesTitle || 'Файлы')}</span><span>${esc(m.filesCount || rows.length)}</span></div>
+  <div class="list">${rows.map(([f, i]) => {
     const text = f.kind === 'text';
     // A text opens as a page, so its row looks like one: an arrow, and a Russian name without .md/.txt. Before, it looked
     // like a file to download and Arthur himself did not find the prompts inside (2026-12-21). Download is on the page.
@@ -259,10 +264,41 @@ function material(slug) {
       ${text && !many ? `<button class="icon-btn" data-copyfile="${m.slug}/${i}" aria-label="Скопировать">${ic('copy')}</button>` : ''}
       ${text ? ic('caret-right') : `<a class="icon-btn" href="${esc(fileHref(m, f))}" download="${esc(f.name)}" data-dl="${m.slug}/${i}" aria-label="Скачать">${ic('download-simple')}</a>`}</div>`;
   }).join('')}</div>` : ''}
+  ${steps >= 0 ? stepsBlock(m, steps) : ''}
   ${site ? '' : moreGuides(m)}
   ${site ? `<div class="main"><button class="glass" data-open="${esc(m.url)}">Открыть сайт ${ic('arrow-up-right')}</button></div>`
     : pdfIndex(m) >= 0 ? `<div class="main"><a class="glass pdf-main" href="${esc(fileHref(m, m.files[pdfIndex(m)]))}" download="${esc(m.files[pdfIndex(m)].name)}" data-dl="${m.slug}/${pdfIndex(m)}">${ic('file-pdf')}Скачать гайд PDF</a></div>`
-    : hasAgent(m) ? `<div class="main"><button class="glass" data-agent="${m.slug}">${ic('terminal-window')}Скопировать для агента</button></div>` : ''}`;
+    : hasAgent(m) ? `<div class="main"><button class="glass" data-agent="${m.slug}">${ic('terminal-window')}Скопировать для агента</button></div>`
+    : steps >= 0 ? `<div class="main" id="to-steps"><button class="glass" data-steps>К шагам ${ic('caret-right')}</button></div>` : ''}`;
+}
+
+// The guide's steps, open on its page: the numbered list big, what is needed above it, the fine print after it.
+function stepsBlock(m, i) {
+  setTimeout(async () => {
+    const box = document.getElementById('steps');
+    if (!box) return;
+    try {
+      const text = await textOf(m, i);
+      if (!box.isConnected) return;
+      box.innerHTML = window.marked.parse(text.replace(/\r\n?/g, '\n')); // our own file from this repo, like in reader()
+      box.querySelectorAll('h1').forEach((h) => h.remove()); // the page has its title already
+      const checked = [...box.querySelectorAll('p')].find((p) => /^Сверено/.test(p.textContent));
+      if (checked) { checked.className = 'checked'; box.append(checked); }
+      const list = box.querySelector('ol');
+      if (list) {
+        list.className = 'steps-list';
+        const head = list.previousElementSibling;
+        if (head && head.tagName === 'H2') head.className = 'steps-h';
+      }
+      box.querySelectorAll('a[href^="http"]').forEach((a) => { a.dataset.ext = ''; }); // opens outside, the guide stays
+      addCopyButtons(box);
+      const btn = document.getElementById('to-steps'); // it leads to the steps and leaves once they are on the screen or above it
+      if (btn && list) new IntersectionObserver(([x]) => { btn.hidden = x.isIntersecting; }, { rootMargin: '100000px 0px -120px' }).observe(list);
+    } catch (e) {
+      if (box.isConnected) box.innerHTML = `<p class="empty">Шаги не загрузились. <button class="chip" data-go="#/m/${m.slug}/${i}">Открыть отдельно</button></p>`;
+    }
+  });
+  return '<article class="reader steps" id="steps"><p style="color:var(--hint)">Открываю шаги…</p></article>';
 }
 
 // The bio link is one for every Reel and opens the newest guide; a viewer of an older Reel finds theirs here,
@@ -278,12 +314,22 @@ function moreGuides(m) {
 // Arthur 2026-11-02: a material reads like a guide's card in a bot: what is inside (summary), the original on GitHub,
 // the quickest install and the fine print. All three are optional meta fields.
 function about(m) {
-  if (!m.github && !m.quick) return m.note ? `<p class="note"><span class="warn" aria-hidden="true">⚠️</span><span>${nb(m.note)}</span></p>` : '';
+  if (!m.github && (!m.quick || stepsIndex(m) >= 0)) return m.note ? `<p class="note"><span class="warn" aria-hidden="true">⚠️</span><span>${nb(m.note)}</span></p>` : '';
   const repo = m.github ? m.github.replace(/^https:\/\/github\.com\//, '') : '';
   return `<div class="about">
     ${m.github ? `<a class="arow" href="${esc(m.github)}" target="_blank" rel="noopener" data-ext><span class="ai gh">${ic('github-logo')}</span><span class="body"><b>GitHub</b><span>${esc(repo)}</span></span>${ic('arrow-up-right')}</a>` : ''}
-    ${m.quick ? `<div class="arow"><span class="ai bolt">${ic('lightning')}</span><span class="body"><b>Быстрая установка</b><span>${nb(m.quick)}</span></span></div>` : ''}
+    ${m.quick && stepsIndex(m) < 0 ? `<div class="arow"><span class="ai bolt">${ic('lightning')}</span><span class="body"><b>Быстрая установка</b><span>${nb(m.quick)}</span></span></div>` : ''}
   </div>${m.note ? `<p class="note"><span class="warn" aria-hidden="true">⚠️</span><span>${nb(m.note)}</span></p>` : ''}`;
+}
+
+async function textOf(m, i) {
+  const key = `${m.slug}/${i}`;
+  if (!TEXTS.has(key)) {
+    const res = await fetch(fileHref(m, m.files[i]));
+    if (!res.ok) throw new Error(res.status);
+    TEXTS.set(key, await res.text());
+  }
+  return TEXTS.get(key);
 }
 
 function reader(slug, index) {
@@ -294,13 +340,7 @@ function reader(slug, index) {
   setTimeout(async () => {
     const box = document.getElementById('doc');
     try {
-      let text = TEXTS.get(key);
-      if (text === undefined) {
-        const res = await fetch(fileHref(m, f));
-        if (!res.ok) throw new Error(res.status);
-        text = await res.text();
-        TEXTS.set(key, text);
-      }
+      const text = await textOf(m, index);
       // only our own files from this repo are rendered; every other string on the page goes through esc()
       if (box.isConnected) { box.innerHTML = window.marked.parse(text.replace(/\r\n?/g, '\n')); addCopyButtons(box); addContents(box); }
     } catch (e) {
@@ -368,7 +408,7 @@ function startRoute() {
 
 // ---------- taps ----------
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-more],[data-recheck],[data-dl],[data-agent],[data-copyfile],[data-copyblock],[data-jump],[data-copylink],[data-open],[data-share],[data-ext],[data-tglink],[data-retry],[data-go]');
+  const t = e.target.closest('[data-more],[data-recheck],[data-dl],[data-agent],[data-copyfile],[data-copyblock],[data-jump],[data-steps],[data-copylink],[data-open],[data-share],[data-ext],[data-tglink],[data-retry],[data-go]');
   if (!t) return;
   if ('more' in t.dataset) { showAll = true; return render(); }
   if ('recheck' in t.dataset) {
@@ -401,6 +441,7 @@ document.addEventListener('click', (e) => {
       .catch(() => toast('Файл не загрузился. Проверь интернет'));
   }
   if (t.dataset.jump) return document.querySelectorAll('#doc h3')[+t.dataset.jump].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if ('steps' in t.dataset) { const h = document.querySelector('#steps .steps-h') || document.getElementById('steps'); return h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   if ('copyblock' in t.dataset) return copyText(t.closest('.copybox').querySelector('pre').textContent.trim(), 'Скопировано');
   if (t.dataset.copylink) return copyText(t.dataset.copylink, 'Ссылка скопирована');
   if (t.dataset.open) return openExternal(t.dataset.open);
