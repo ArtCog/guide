@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T22:20:12+00:00",
+ "generated": "2026-12-25T02:16:28+00:00",
  "site": {
   "base": "https://artcog.github.io/guide/f3kpx7mq/app/",
   "bot": "imersivnybot",
@@ -37,6 +37,35 @@
   }
  },
  "materials": [
+  {
+   "title": "WinRust. Быстрая оболочка для Windows",
+   "pinTitle": "WinRust. Быстрая оболочка для Windows",
+   "section": "agents",
+   "type": "гайд",
+   "kind": "guides",
+   "date": "2026-12-24",
+   "fromVideo": true,
+   "summary": "Бесплатная замена панели задач, проводника, поиска и диспетчера задач. Написана на Rust. Можно попробовать 15 минут без установки.",
+   "github": "https://github.com/HuhDept/WinRust",
+   "quick": "Скачай WinRust.exe со страницы релизов на GitHub и сначала запусти пробу на 15 минут. Дальше по шагам ниже.",
+   "note": "Только для Windows 10 и 11. Файл без цифровой подписи, поэтому Windows и антивирус могут предупредить. Качай только с GitHub.",
+   "files": [
+    {
+     "name": "Шаги.md",
+     "url": "content/winrust/winrust-steps.md",
+     "about": "Попробовать, поставить нужное, вернуть всё как было",
+     "kind": "text"
+    }
+   ],
+   "tags": [
+    "winrust",
+    "windows",
+    "проводник",
+    "программы"
+   ],
+   "cover": "cover.jpg",
+   "slug": "winrust"
+  },
   {
    "title": "Argus. Быстрый диспетчер задач для Windows",
    "pinTitle": "Argus с инструкцией",
