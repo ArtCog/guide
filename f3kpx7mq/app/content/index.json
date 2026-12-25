@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T14:43:44+00:00",
+ "generated": "2026-12-25T22:30:22+00:00",
  "site": {
   "base": "https://artcog.github.io/guide/f3kpx7mq/app/",
   "bot": "imersivnybot",
@@ -47,7 +47,7 @@
    "fromVideo": true,
    "summary": "Бесплатный аналог Wallpaper Engine. Ставит на рабочий стол видео, веб-страницу или персонажа, который следит за курсором. Написан на Rust, код открыт.",
    "github": "https://github.com/aliumutidiz/frame-rust",
-   "quick": "Скачай установщик .msi со страницы релизов на GitHub и открой Frame Rust. Нажми Import, выбери своё видео и примени его двойным щелчком.",
+   "quick": "Скачай установщик .msi со страницы релизов на GitHub и открой Frame Rust. Нажми «Импорт», выбери своё видео и примени его двойным щелчком.",
    "note": "Для Windows 10 и 11. Файл без цифровой подписи, поэтому Windows и антивирус могут предупредить. Качай только с GitHub.",
    "files": [
     {
