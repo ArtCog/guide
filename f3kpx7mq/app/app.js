@@ -154,7 +154,7 @@ function share(m) {
 
 // ---------- screens ----------
 // Arthur 2026-11-20, look F («тёплая бумага»): four tabs in a glass bar at the bottom. «Главная»: the newest guide big,
-// the course card (now «скоро»), «Недавние» as a 2×2 grid, a way to all guides; a viewer from a Reel sees the fresh guide
+// the editing MCP card (now «скоро»), «Недавние» as a 2×2 grid, a way to all guides; a viewer from a Reel sees the fresh guide
 // at once. «Гайды»: step-by-step guides (PDF, files for the agent). «Скиллы и плагины»: what is downloaded and installed
 // as a skill or plugin. «Вдохновение»: sites. The tab is meta «kind» (build_index.py fills it from «type» when missing).
 // «Главная» takes guides and skills together, so a fresh skill from a Reel shows there too.
@@ -191,7 +191,7 @@ function row(x, small) {
     <span class="body"><span class="tt">${nb(label(x))}</span><span class="s">${esc(small)}</span></span>${ic('caret-right')}</div>`;
 }
 
-const course = () => `<div class="prod"><span class="prod-i">${ic('graduation-cap-fill')}</span>
+const course = () => `<div class="prod"><span class="prod-i">${ic('film-slate-fill')}</span>
   <span class="prod-t title">${nb(SITE.course.title)}</span><span class="prod-soon">${esc(SITE.course.note)}</span></div>`;
 const card = (m) => `<div class="card" ${go1(m)}>${cover(m)}<span class="ct title">${nb(label(m))}</span>
   <span class="s">${isSite(m) ? esc(m.domain) : when(m)}</span></div>`;

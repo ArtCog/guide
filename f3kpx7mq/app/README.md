@@ -17,7 +17,7 @@ A static page that is both the Telegram Mini App of @imersivnybot and a normal w
 A viewer comes from a Reel (Instagram, TikTok) or a YouTube video through the channel's pinned post and must find the
 guide to that video at once. Four tabs in a glass bar at the bottom:
 
-- **Главная** (`#/`, also `startapp` with no slug): the newest guide or skill as a big card with its cover, the course
+- **Главная** (`#/`, also `startapp` with no slug): the newest guide or skill as a big card with its cover, the editing MCP
   card (`site.json` `course`, now «Скоро»), «Недавние» (the next four) as a 2×2 grid and «Все гайды · N» to the tab.
 - **Гайды** (`#/t/guides`, `startapp=guides`): step-by-step guides, `kind: guides`, newest first, 10 and «Показать ещё».
 - **Скиллы и плагины** (`#/t/skills`, `startapp=skills`; «Скиллы» in the bar): `kind: skills`, what is downloaded and
