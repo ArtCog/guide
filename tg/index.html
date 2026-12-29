@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4efe7">
+<title>ИИмерсивный в Telegram</title>
+<meta property="og:title" content="ИИмерсивный в Telegram">
+<meta property="og:description" content="Гайды из роликов, бесплатно">
+<link rel="icon" href="data:,">
+<!-- The TikTok bio link (Arthur, 2026-12-29). TikTok opens it in its own browser, where Telegram's page cannot start the
+     app. An ordinary browser goes straight on to the channel; inside an app the page explains how to get out.
+     The invite link is the named one for TikTok, so joins stay countable (channel.py stats). -->
+<script>
+  const INVITE = 'uBWO5t_1qyAxMTcy';
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
+  const inApp = /BytedanceWebview|musical_ly|trill|TikTok|ByteLocale|Instagram|FBAN|FBAV/i.test(ua)
+    || (ios && !/Safari\//.test(ua)) || /; wv\)/.test(ua) || location.hash === '#app';
+  if (!inApp) location.replace('https://t.me/+' + INVITE);
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: #f4efe7; color-scheme: light; }
+  body { max-width: 440px; margin: 0 auto; padding: 28px 24px max(28px, env(safe-area-inset-bottom)); color: #1d1a16;
+    font: 400 17px/1.4 -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .who img { width: 48px; height: 48px; border-radius: 50%; display: block; }
+  .who b { display: block; font-weight: 600; }
+  .who span { color: #6f675c; font-size: 15px; }
+  h1 { font: 400 32px/1.12 Georgia, "Noto Serif", serif; letter-spacing: -.01em; margin-top: 24px; text-wrap: balance; }
+  .lead { margin-top: 10px; color: #4d463d; }
+  ol { list-style: none; counter-reset: n; margin-top: 22px; background: #fffdf9; border-radius: 20px; padding: 6px 18px; }
+  li { counter-increment: n; display: flex; gap: 14px; padding: 14px 0; }
+  li + li { border-top: 1px solid #ece5d9; }
+  li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: #1d1a16; color: #fff;
+    font-size: 15px; font-weight: 600; display: grid; place-items: center; }
+  li p { padding-top: 2px; }
+  .dots { display: inline-block; padding: 0 8px; border-radius: 8px; background: #ece5d9; font-weight: 700; letter-spacing: 1px; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 18px; border: 0;
+    border-radius: 18px; background: #1f7fc4; color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn:active { opacity: .7; }
+  .hint { margin-top: 10px; text-align: center; font-size: 15px; color: #6f675c; }
+  .copy { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .copy p { font-size: 15px; color: #4d463d; }
+  .copy button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: #e6ddce; color: #1d1a16;
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; user-select: text; -webkit-user-select: text; }
+</style>
+</head>
+<body>
+<div class="who"><img src="channel.jpg" alt="" width="48" height="48"><p><b>ИИмерсивный</b><span>Telegram-канал</span></p></div>
+<h1>Гайды из роликов лежат в Telegram</h1>
+<p class="lead">TikTok его не пускает. Открой эту страницу в обычном браузере.</p>
+<ol>
+  <li><p>Нажми <span class="dots">···</span> в углу экрана</p></li>
+  <li><p>Выбери «Открыть в браузере»</p></li>
+  <li><p>Канал откроется сам</p></li>
+</ol>
+<a class="btn" id="open" href="https://t.me/+uBWO5t_1qyAxMTcy">Открыть Telegram</a>
+<p class="hint" id="hint" role="status">Вдруг твой телефон откроет без этих шагов</p>
+<div class="copy"><p>Или найди канал в поиске Telegram</p><button id="copy" type="button">@iimersive</button></div>
+<script>
+  const open = document.getElementById('open'), hint = document.getElementById('hint'), copy = document.getElementById('copy');
+  // Android can be asked for the app itself, an iPhone for Safari, which then opens this page and goes on to the channel.
+  if (android) open.href = `intent://join?invite=${INVITE}#Intent;scheme=tg;action=android.intent.action.VIEW;end`;
+  else if (ios) open.href = 'x-safari-' + location.href.split('#')[0];
+  open.addEventListener('click', () => setTimeout(() => {
+    if (!document.hidden) hint.textContent = 'TikTok не пустил. Сделай три шага выше';
+  }, 1500));
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('@iimersive');
+      copy.textContent = 'Скопировано';
+    } catch (e) {
+      getSelection().selectAllChildren(copy); // the name stays on screen, selected, to copy by hand
+    }
+  });
+</script>
+</body>
+</html>
