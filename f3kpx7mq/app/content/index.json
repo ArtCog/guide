@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T02:00:22+00:00",
+ "generated": "2026-12-29T17:09:33+00:00",
  "site": {
   "base": "https://artcog.github.io/guide/f3kpx7mq/app/",
   "bot": "imersivnybot",
@@ -70,6 +70,38 @@
    ],
    "cover": "cover.jpg",
    "slug": "robot-3d"
+  },
+  {
+   "title": "Четыре опасные программы с GitHub",
+   "pinTitle": "Четыре опасные программы с GitHub",
+   "section": "agents",
+   "type": "гайд",
+   "kind": "guides",
+   "date": "2026-12-29",
+   "fromVideo": true,
+   "summary": "Опасные для корпораций, а не для тебя. Скачивают видео, перекидывают файлы, печатают с голоса, собирают домашний кинотеатр. Все бесплатные, код открыт.",
+   "github": "https://github.com/yt-dlp/yt-dlp",
+   "quick": "Выбери нужную программу в шагах ниже. На Windows каждая ставится одной строкой в терминале.",
+   "agent": "Помоги поставить на мой компьютер yt-dlp, LocalSend, Handy и Jellyfin по официальным инструкциям из их репозиториев на GitHub. Сначала спроси, какие из них мне нужны. Перед каждым шагом коротко говори, что делаешь, и жди моего «да». Отвечай по-русски.",
+   "note": "Скачивай то, на что у тебя есть права. YouTube иногда просит подтвердить вход, что делать, написано ниже.",
+   "files": [
+    {
+     "name": "Шаги.md",
+     "url": "content/opasnye-proekty/opasnye-proekty-steps.md",
+     "about": "Установка четырёх программ и что важно знать",
+     "kind": "text"
+    }
+   ],
+   "tags": [
+    "yt-dlp",
+    "localsend",
+    "handy",
+    "jellyfin",
+    "github",
+    "программы"
+   ],
+   "cover": "cover.jpg",
+   "slug": "opasnye-proekty"
   },
   {
    "title": "Реалистичная графика в Claude. 6 промптов и исходник",
