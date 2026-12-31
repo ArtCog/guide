@@ -17,6 +17,13 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;str
 #top .put i{color:#596178;font-style:normal;margin-right:14px}
 #top .sp{flex:1}
 .demo{font-size:12px;font-weight:650;padding:4px 9px;border-radius:7px;background:linear-gradient(110deg,rgb(63 107 242/.4),rgb(255 143 102/.4));white-space:nowrap}
+.demo em{font-style:normal;font-weight:550;margin-left:8px;padding-left:8px;border-left:1px solid rgb(255 255 255/.25)}
+/* итог */
+.itog{display:grid;grid-template-columns:1fr 1fr 1.25fr;max-width:824px;margin:0 auto 26px;border:1px solid var(--line);border-radius:16px;background:rgb(12 14 21/.75);overflow:hidden}
+.films .itog{margin:0 0 32px}
+.itog>*{padding:14px 18px;min-width:0}.itog>*+*{border-left:1px solid var(--line)}
+.itog b{display:block;font-size:22px;font-weight:680;letter-spacing:-.03em;line-height:1.2}.itog span{color:var(--quiet);font-size:14px}
+.itog a{background:linear-gradient(110deg,rgb(63 107 242/.3),rgb(255 143 102/.26))}.itog a:hover{background:linear-gradient(110deg,rgb(63 107 242/.45),rgb(255 143 102/.4))}.itog a b{font-size:18px;line-height:1.47}.itog a span{color:#d5dbeb}
 .ib{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;flex:none}
 .ib:hover{background:#191D28}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--field);font-weight:600;white-space:nowrap;transition:background .15s,border-color .15s}
@@ -199,6 +206,8 @@ textarea::placeholder,input::placeholder{color:#8d95aa}
 @media(max-width:1180px){.film{grid-template-columns:200px minmax(0,1fr) 300px}}
 @media(max-width:860px){
  #top{padding:0 10px;gap:8px;height:56px}#top .put{display:none}#top .btn{padding:0 11px;font-size:14px}#top .bt{display:none}.vr span,[data-petlya]{display:none!important}
+ .itog,.films .itog{grid-template-columns:1fr 1fr;margin:0 0 18px}.itog>*{padding:11px 13px}.itog b{font-size:20px}.itog span{font-size:13px;line-height:1.3;display:block}.itog a{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.itog a b{font-size:16px}
+ .demo{font-size:11px;padding:4px 7px}.demo em{display:none}
  .new{padding:18px 14px 110px}.hero{grid-template-columns:1fr;gap:14px;margin-bottom:28px}
  .hero:before{inset:-20px -14px;background:radial-gradient(80% 34% at 10% 22%,rgb(48 82 220/.42),transparent 72%),radial-gradient(80% 34% at 95% 74%,rgb(196 92 40/.36),transparent 72%)}
  .linza{min-height:0;height:0;border:0;overflow:hidden;margin-bottom:-14px;visibility:hidden}
