@@ -100,7 +100,7 @@ const menu = (kn, punkty, vybrano) => {
     if (punkty[b.dataset.k][2]() === 'ostavit') b.setAttribute('aria-checked', vybrano(+b.dataset.k)); else zakrMenu();
   };
 };
-const ITOG = '2,5 млн+ просмотров · 4 000+ подписчиков';
+const ITOG = '<div class="itog"><p><b>2,5 млн+</b>просмотров</p><p><b>4 000+</b>подписчиков</p><p><b>2 недели</b>на всё</p></div>';
 const shapka = (put_, pravo) => {
   $('#top').innerHTML = `<div class="pop"><button class="ib" data-burger aria-label="Меню" aria-expanded="false">${i('menu')}</button></div><a class="brand" href="#new">${znak}<span>Atto Studio</span></a><span class="demo">Демо<em>полная версия скоро</em></span>${put_ ? `<span class="put"><i>/</i>${esc(put_)}</span>` : ''}<span class="sp"></span>${pravo}`;
   $('[data-burger]').onclick = e => menu(e.currentTarget, [['plus', 'Новый ролик', () => {location.hash = '#new';}], ['grid', 'Мои ролики', () => {location.hash = '#films';}], ['note', 'Заметки агенту', () => {location.hash = '#zametki';}]]);
@@ -128,7 +128,7 @@ const novyj = () => {
   document.body.className = 'v-new'; const r = R();
   shapka('Новый ролик', knMoi);
   const presety = st.vkl === 'presety';
-  $('#app').innerHTML = `<div class="new"><p class="skoro">Это демо, полная версия скоро</p><section class="hero"><div class="linza"></div><div class="karta"><h1>Что снимаем?</h1>
+  $('#app').innerHTML = `<div class="new"><section class="vstup"><div><h2>Не верьте на слово, потыкайте сами</h2><p>Переключайте режимы, листайте стили, соберите задание. В «<a href="#films">Моих роликах</a>» включите любой ролик и пройдитесь по его сценам.<span class="skoro"> Это демо, полная версия скоро.</span></p></div>${ITOG}</section><section class="hero"><div class="linza"></div><div class="karta"><h1>Что снимаем?</h1>
   <div class="tabs" role="tablist">${Object.entries(REZH).map(([k, x]) => `<button role="tab" data-rezh="${k}" aria-selected="${k === st.rezh}">${i(x.i)}${x.t}</button>`).join('')}</div>
   <p class="stroka">${stroka()}</p><textarea aria-label="Текст" placeholder="${r.ph}">${esc(st.tekst[st.rezh] || '')}</textarea>
   <div class="chips">
@@ -238,7 +238,7 @@ const imya = f => f.title.replace(/,$/, '');
 const spisokRolikov = () => {
   document.body.className = 'v-films'; shapka('', `<a class="btn" href="#new" aria-label="Новый ролик">${i('plus')}<span class="bt">Новый ролик</span></a>`);
   $('#app').onclick = $('#app').oninput = null;
-  $('#app').innerHTML = `<div class="films"><h1>Мои ролики <small>${films.length}</small></h1><p class="itog">${ITOG}</p><div class="rolls">${films.map(f => `<a class="roll" href="#film/${f.id}"><span class="ob"><img src="media/${f.id}.jpg" alt=""><span class="t">${i('play')}${vr(f.dur, 0)}</span></span><b>${esc(imya(f))}</b><span>Видео · ${f.mode}</span></a>`).join('')}</div></div>`;
+  $('#app').innerHTML = `<div class="films"><h1>Мои ролики <small>${films.length}</small></h1>${ITOG}<div class="rolls">${films.map(f => `<a class="roll" href="#film/${f.id}"><span class="ob"><img src="media/${f.id}.jpg" alt=""><span class="t">${i('play')}${vr(f.dur, 0)}</span></span><b>${esc(imya(f))}</b><span>Видео · ${f.mode}</span></a>`).join('')}</div></div>`;
 };
 
 /* ---------- ролик ---------- */
