@@ -23,10 +23,10 @@ const vr = (s, d = 2) => {
 const mn = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
 
 const REZH = {
-  live: {t: 'Монтаж', i: 'film', kto: 'В кадре вы', chto: 'монтаж видео', ph: 'Ваши пожелания к монтажу (необязательно)', golos: ['video', 'text', 'file'], src: 'Добавить видео', srcOk: 'moj-dubl.mp4', nado: 'добавить видео', primer: 'Живой монтаж, крупные слова по смыслу, без лишних эффектов.', stil: 'v84', film: 'lime'},
-  character: {t: 'ИИ-персонаж', i: 'user', kto: 'В кадре ИИ-персонаж', chto: 'графика вокруг персонажа', ph: 'Что скажет персонаж? Введите текст для озвучки...', golos: ['text', 'file'], src: 'Картинка персонажа', srcOk: 'geroj.png', nado: 'вставить текст', primer: 'Осторожно! Эти четыре программы бесплатны, и корпорациям это не нравится.', stil: 'a85', film: 'lime'},
-  faceless: {t: 'Без ведущего', i: 'layers', kto: 'В кадре предметы', chto: '3D', ph: 'Введите текст для закадрового голоса...', golos: ['text', 'file', 'none'], nado: 'вставить текст', primer: 'Кто-то переписал диспетчер задач с нуля. И он открывается быстрее, чем ты моргнёшь.', stil: 'm95', film: 'argus'},
-  cartoon: {t: 'Мультфильм', i: 'star', kto: 'В кадре нарисованные герои', chto: 'мультфильм', ph: 'Введите текст, который прозвучит в мультфильме...', golos: ['text', 'file', 'none'], nado: 'вставить текст', primer: 'Жил-был кот, который решил научиться монтажу.', stil: 'c01', film: 'oruzhie'}
+  live: {t: 'Монтаж', i: 'film', kto: 'В кадре вы', chto: 'монтаж видео', ph: 'Пожелания к монтажу', golos: ['video', 'text', 'file'], src: 'Добавить видео', srcOk: 'moj-dubl.mp4', nado: 'добавить видео', primer: 'Живой монтаж, крупные слова по смыслу, без лишних эффектов.', stil: 'v84', film: 'lime'},
+  character: {t: 'ИИ-персонаж', i: 'user', kto: 'В кадре ИИ-персонаж', chto: 'графика вокруг персонажа', ph: 'Что скажет персонаж?', golos: ['text', 'file'], src: 'Картинка персонажа', srcOk: 'geroj.png', nado: 'вставить текст', primer: 'Осторожно! Эти четыре программы бесплатны, и корпорациям это не нравится.', stil: 'a85', film: 'lime'},
+  faceless: {t: 'Без ведущего', i: 'layers', kto: 'В кадре предметы', chto: '3D', ph: 'Текст для голоса', golos: ['text', 'file', 'none'], nado: 'вставить текст', primer: 'Кто-то переписал диспетчер задач с нуля. И он открывается быстрее, чем ты моргнёшь.', stil: 'm95', film: 'argus'},
+  cartoon: {t: 'Мультфильм', i: 'star', kto: 'В кадре нарисованные герои', chto: 'мультфильм', ph: 'Текст мультфильма', golos: ['text', 'file', 'none'], nado: 'вставить текст', primer: 'Жил-был кот, который решил научиться монтажу.', stil: 'c01', film: 'oruzhie'}
 };
 const GOLOS = {video: ['Голос из видео', 'голос из видео'], text: ['Озвучить текст', 'текст озвучит ИИ-голос'], file: ['Аудиофайл', 'голос из записи'], none: ['Без слов', 'без слов']};
 const MAT = ['Скриншот сайта', 'Логотип', 'Фото товара', 'Короткое видео'];
@@ -74,7 +74,7 @@ const GID = [
   ['film', 'Включи готовый ролик', () => kuda('#film/lime')],
   ['zam', 'Оставь замечание к сцене', () => {kuda('#film/lime'); setTimeout(() => {$('[data-insp=zam]')?.click(); const t = $('.insp textarea'); t?.scrollIntoView({block: 'center'}); t?.focus();}, 120);}]
 ];
-const sdel = new Set(); let svern = uzko();
+const sdel = new Set(); let svern = uzko() || innerHeight < 820;
 const gid = () => {
   const vse = sdel.size === GID.length, e = $('#gid');
   e.className = svern ? 'sv' : '';
@@ -116,7 +116,7 @@ const nehvataet = () => {
   return a;
 };
 const stroka = () => `${R().kto}, ${GOLOS[golos()][1]}, ${st.rezh === 'faceless' ? st.graf : R().chto}`;
-const ostalos = () => {const a = nehvataet(), e = $('.ost'); if (e) e.textContent = a.length ? 'Осталось ' + a.join(' и ') : 'Всё готово, можно копировать задание';};
+const ostalos = () => {const a = nehvataet(), e = $('.ost'); if (e) e.textContent = a.length ? 'Осталось ' + a.join(' и ') : 'Всё готово';};
 const linza = () => {
   const s = st.vkl === 'presety' && stil(), e = $('.linza'); e.classList.toggle('est', !!s);
   e.innerHTML = !s ? `${znak}<p>${st.vkl === 'presety' ? 'Выберите стиль ниже' : st.obr ? 'Стиль возьмём с образца' : 'Добавьте образец ниже'}</p>`
@@ -130,7 +130,7 @@ const novyj = () => {
   const presety = st.vkl === 'presety';
   $('#app').innerHTML = `<div class="new"><section class="vstup"><div><h2>Не верьте на слово, потыкайте сами</h2><p>Переключайте режимы, листайте стили, включайте <a href="#films">готовые ролики</a></p></div>${ITOG}</section><section class="hero"><div class="linza"></div><div class="karta"><h1>Что снимаем?</h1>
   <div class="tabs" role="tablist">${Object.entries(REZH).map(([k, x]) => `<button role="tab" data-rezh="${k}" aria-selected="${k === st.rezh}">${i(x.i)}${x.t}</button>`).join('')}</div>
-  <p class="stroka">${stroka()}</p><textarea aria-label="Текст" placeholder="${r.ph}">${esc(st.tekst[st.rezh] || '')}</textarea>
+  <p class="stroka">${r.kto}</p><textarea aria-label="Текст" placeholder="${r.ph}">${esc(st.tekst[st.rezh] || '')}</textarea>
   <div class="chips">
     <div class="pop"><button class="btn" data-m="vid" aria-expanded="false">${i(st.vid === '9:16' ? 'phone' : 'wide')}${st.vid}${i('down')}</button></div>
     <div class="pop"><button class="btn" data-m="golos" aria-expanded="false">${i('wave')}${GOLOS[golos()][0]}${i('down')}</button></div>
