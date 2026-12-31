@@ -78,7 +78,7 @@ const sdel = new Set(); let svern = uzko();
 const gid = () => {
   const vse = sdel.size === GID.length, e = $('#gid');
   e.className = svern ? 'sv' : '';
-  e.innerHTML = `<button class="g0" aria-expanded="${!svern}">${vse ? 'Всё потрогал' : 'Что попробовать'}<small>${sdel.size}/${GID.length}</small></button>
+  e.innerHTML = `<button class="g0" aria-expanded="${!svern}" aria-label="Что попробовать, ${sdel.size} из ${GID.length}">${vse ? 'Всё потрогал' : 'Что попробовать'}<small>${sdel.size}/${GID.length}</small></button>
     <ul>${GID.map(([k, t]) => `<li class="${sdel.has(k) ? 'ok' : ''}"><button data-g="${k}"><i>${sdel.has(k) ? '✓' : ''}</i>${t}</button></li>`).join('')}</ul>
     ${vse ? `<div class="fin">Это демо, полная версия скоро. Поставь ⚡ под постом, и я расскажу подробнее.<a class="btn main" href="${KANAL}" target="_blank" rel="noopener">Открыть канал</a></div>` : ''}`;
   $('.g0', e).onclick = () => {svern = !svern; gid();};
@@ -128,7 +128,7 @@ const novyj = () => {
   document.body.className = 'v-new'; const r = R();
   shapka('Новый ролик', knMoi);
   const presety = st.vkl === 'presety';
-  $('#app').innerHTML = `<div class="new"><section class="vstup"><div><h2>Не верьте на слово, потыкайте сами</h2><p>Переключайте режимы, листайте стили, включайте <a href="#films">готовые ролики</a><span class="skoro">. Полная версия скоро</span></p></div>${ITOG}</section><section class="hero"><div class="linza"></div><div class="karta"><h1>Что снимаем?</h1>
+  $('#app').innerHTML = `<div class="new"><section class="vstup"><div><h2>Не верьте на слово, потыкайте сами</h2><p>Переключайте режимы, листайте стили, включайте <a href="#films">готовые ролики</a></p></div>${ITOG}</section><section class="hero"><div class="linza"></div><div class="karta"><h1>Что снимаем?</h1>
   <div class="tabs" role="tablist">${Object.entries(REZH).map(([k, x]) => `<button role="tab" data-rezh="${k}" aria-selected="${k === st.rezh}">${i(x.i)}${x.t}</button>`).join('')}</div>
   <p class="stroka">${stroka()}</p><textarea aria-label="Текст" placeholder="${r.ph}">${esc(st.tekst[st.rezh] || '')}</textarea>
   <div class="chips">
@@ -238,7 +238,7 @@ const imya = f => f.title.replace(/,$/, '');
 const spisokRolikov = () => {
   document.body.className = 'v-films'; shapka('', `<a class="btn" href="#new" aria-label="Новый ролик">${i('plus')}<span class="bt">Новый ролик</span></a>`);
   $('#app').onclick = $('#app').oninput = null;
-  $('#app').innerHTML = `<div class="films"><h1>Мои ролики <small>${films.length}</small></h1><p class="tih">2,5 млн+ просмотров за 2 недели</p><div class="rolls">${films.map(f => `<a class="roll" href="#film/${f.id}"><span class="ob"><img src="media/${f.id}.jpg" alt=""><span class="t">${i('play')}${vr(f.dur, 0)}</span></span><b>${esc(imya(f))}</b><span>Видео · ${f.mode}</span></a>`).join('')}</div></div>`;
+  $('#app').innerHTML = `<div class="films"><h1>Мои ролики <small>${films.length}</small></h1><p class="tih">2,5 млн+ просмотров<span> · 4 000+ подписчиков</span> за 2 недели</p><div class="rolls">${films.map(f => `<a class="roll" href="#film/${f.id}"><span class="ob"><img src="media/${f.id}.jpg" alt=""><span class="t">${i('play')}${vr(f.dur, 0)}</span></span><b>${esc(imya(f))}</b><span>Видео · ${f.mode}</span></a>`).join('')}</div></div>`;
 };
 
 /* ---------- ролик ---------- */
@@ -256,7 +256,7 @@ const rolik = id => {
   <section class="sceny" aria-label="Сцены"><header>Сцены<small>${N}</small></header><label class="poisk">${i('search')}<input type="search" placeholder="Найти сцену" aria-label="Найти сцену"></label>
     <button class="ves" data-s="-1" aria-current="true">Весь ролик<small>${vr(f.dur, 0)}</small></button>
     <div class="spis">${S.map((s, k) => `<button class="scena" data-s="${k}"><span class="kadr" style="${sprite(k)}"></span><span>${esc(s[0])}<small>${vr(s[1])}</small></span></button>`).join('')}</div></section>
-  <section class="stol" aria-label="Плеер"><div class="verh"><span class="gde">Весь ролик</span><button class="btn vesk" data-s="-1" hidden>Весь ролик</button><span class="sp"></span><div class="seg"><button data-vid="video" aria-pressed="true">Видео</button><button data-vid="kadry" aria-pressed="false">Стоп-кадры</button></div></div>
+  <section class="stol" aria-label="Плеер"><div class="verh"><span class="gde">${uzko() ? esc(imya(f)) : 'Весь ролик'}</span><button class="btn vesk" data-s="-1" hidden>Весь ролик</button><span class="sp"></span><div class="seg"><button data-vid="video" aria-pressed="true">Видео</button><button data-vid="kadry" aria-pressed="false">Стоп-кадры</button></div></div>
     <div class="ekran"><div class="ram"><video src="media/${id}.mp4" poster="media/${id}.jpg" playsinline preload="metadata"></video><span class="bolsh">${i('play')}</span></div><div class="kadry" hidden>${S.map((s, k) => `<button data-s="${k}" aria-label="${esc(s[0])}" style="${sprite(k)}">${nn(k)}</button>`).join('')}</div></div>
     <div class="pult"><div class="kn"><div><span class="vr"></span><button class="ib" data-petlya aria-label="Повтор" aria-pressed="false">${i('loop')}</button></div><div><button class="ib" data-sh="-1" aria-label="Предыдущая сцена">${i('prev')}</button><button class="pusk" aria-label="Пуск"></button><button class="ib" data-sh="1" aria-label="Следующая сцена">${i('next')}</button></div><div><button class="skor" aria-label="Скорость">1×</button><button class="ib" data-zvuk aria-label="Звук">${i('vol')}</button><button class="ib" data-full aria-label="Во весь экран">${i('full')}</button></div></div>
       <div class="lenta" role="slider" tabindex="0" aria-label="Время" aria-valuemin="0" aria-valuemax="${Math.round(f.dur)}" style="background-image:url(media/${id}-lenta.jpg)"><i></i><b></b></div>
@@ -264,7 +264,7 @@ const rolik = id => {
   <section class="insp" aria-label="Текст и замечания"><div class="seg"><button data-insp="tekst" aria-pressed="true">Текст</button><button data-insp="zam" aria-pressed="false">Замечания</button></div><div class="tel"></div></section></div>`;
   const a = $('.film'), v = $('video', a), L = $('.lenta', a);
   const gran = () => cur < 0 ? [0, f.dur] : [S[cur][1], S[cur][2]];
-  const gde = () => cur < 0 ? 'Весь ролик' : `Сцена ${cur + 1} · ${S[cur][0]}`;
+  const gde = () => cur < 0 ? (uzko() ? imya(f) : 'Весь ролик') : `Сцена ${cur + 1} · ${S[cur][0]}`;
   const vesTekst = () => cur < 0 ? S.map(s => s[3]).join(' ') : S[cur][3];
   const tik = () => {
     const t = v.currentTime, p = Math.min(100, t / f.dur * 100) + '%';

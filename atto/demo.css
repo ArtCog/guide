@@ -19,7 +19,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .demo{font-size:12px;font-weight:650;padding:4px 9px;border-radius:7px;background:linear-gradient(110deg,rgb(63 107 242/.4),rgb(255 143 102/.4));white-space:nowrap}
 .demo em{font-style:normal;font-weight:550;margin-left:8px;padding-left:8px;border-left:1px solid rgb(255 255 255/.25)}
 /* итог */
-.skoro{display:none}
+.tih span{display:none}
 .itog{display:flex;gap:24px;white-space:nowrap}
 .films h1:has(+.tih){margin-bottom:8px}.tih{color:var(--quiet);font-size:14px;margin:0 0 28px}
 .vstup{display:flex;justify-content:space-between;gap:32px;max-width:824px;margin:-8px auto 18px;color:var(--quiet);font-size:14px;line-height:1.45}.vstup h2,.itog b{display:block;margin:0 0 2px;color:var(--ink);font-size:17px;font-weight:650;letter-spacing:-.02em;line-height:1.4}.vstup p{margin:0}.vstup a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--field-line)}.vstup a:hover{color:var(--ink)}
@@ -206,20 +206,22 @@ textarea::placeholder,input::placeholder{color:#8d95aa}
 @media(max-width:860px){
  #top{padding:0 10px;gap:8px;height:56px}#top .put{display:none}#top .btn{padding:0 11px;font-size:14px}#top .bt{display:none}.vr span,[data-petlya]{display:none!important}
  .demo{font-size:11px;padding:4px 7px}.demo em{display:none}
- .skoro{display:inline}.vstup{display:block;margin:-2px 2px 16px}.vstup .itog{margin-top:10px}.tih{margin-bottom:20px}
- .new{padding:18px 14px 110px}.hero{grid-template-columns:1fr;gap:14px;margin-bottom:28px}
+ .vstup{display:none}.tih{font-size:min(13px,3.35vw);margin-bottom:18px}.tih span{display:inline}.v-film .demo{display:none}
+ .new{padding:14px 14px 48px}.hero{grid-template-columns:1fr;gap:14px;margin-bottom:28px}
  .hero:before{inset:-20px -14px;background:radial-gradient(80% 34% at 10% 22%,rgb(48 82 220/.42),transparent 72%),radial-gradient(80% 34% at 95% 74%,rgb(196 92 40/.36),transparent 72%)}
  .linza{min-height:0;height:0;border:0;overflow:hidden;margin-bottom:-14px;visibility:hidden}
  .linza.est{visibility:visible;height:250px;width:141px;border:1.5px solid transparent;margin:0 auto;border-radius:16px 16px 36px 36px}.linza.est p{font-size:12px;padding-bottom:16px}
  .karta{min-height:0;padding:18px 15px 15px;border-radius:18px 18px 32px 32px;min-width:0}
- h1{font-size:28px}.tabs{margin:14px -15px 0;padding:0 15px}.karta textarea{min-height:84px}
- .niz{flex-wrap:wrap}.niz .btn{flex:1;min-height:46px}.chips .btn{min-height:40px}
- .shapka .ost{order:5;width:100%;margin:0;text-align:left}.shapka .kp{margin-left:auto}
+ h1{font-size:28px}.karta textarea{min-height:64px}
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:14px -7px 0;overflow:visible}.tabs button{flex-direction:column;justify-content:center;gap:5px;height:56px;padding:0;font-size:11.5px;letter-spacing:-.02em}
+ .chips{gap:6px}.chips .btn{padding:0 9px;gap:5px;font-size:13px}.chips .btn .i{width:14px;height:14px}.chips .btn .i:first-child{display:none}.chips .seg button{padding:0 9px}
+ .niz{flex-wrap:wrap}.niz{gap:8px}.niz .btn{flex:1 1 auto;min-height:46px;padding:0 12px;font-size:14px}.niz .btn .i{display:none}.chips .btn{min-height:38px}
+ .shapka{gap:10px 8px}.shapka .kp{margin-left:auto}.shapka .seg{order:4;display:flex;width:100%}.shapka .seg button{flex:1;justify-content:center}.shapka .ost{order:5;width:100%;margin:0;text-align:left;font-size:13px}
  .setka{grid-template-columns:repeat(3,1fr);gap:9px}.setka.krupno{grid-template-columns:repeat(2,1fr)}
  .plitka .vzyat{padding:0 10px 14px;font-size:12px}.poisk input{width:110px}
  .obrazec{padding:24px 16px}.obrazec div{flex-direction:column;align-items:stretch}.pole{flex:none}
- .films{padding:26px 14px 110px}.films h1{font-size:30px;margin-bottom:20px}.rolls{grid-template-columns:1fr 1fr;gap:22px 11px}
- .film{display:flex;flex-direction:column;height:auto;padding-bottom:96px}
+ .films{padding:22px 14px 48px}.films h1{font-size:30px;margin-bottom:20px}.rolls{grid-template-columns:1fr 1fr;gap:22px 11px}
+ .film{display:flex;flex-direction:column;height:auto;padding-bottom:36px}
  .stol{order:0;padding:8px 12px}.ekran{flex:none;height:min(58dvh,520px)}.pult{padding:10px 11px 13px}.kn .ib{width:36px}
  .dol{overflow-x:auto;scrollbar-width:none}.dol button{flex:none!important;width:34px;height:32px}
  .sceny{order:1;border:0;padding:8px 12px;overflow:visible}.sceny .poisk,.ves{display:none}
@@ -227,8 +229,10 @@ textarea::placeholder,input::placeholder{color:#8d95aa}
  .verh:has(.vesk:not([hidden])) .gde{display:none}
  .vesk:not([hidden]){display:inline-flex;min-height:33px;font-size:13px;padding:0 10px}.gde{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
  .insp{order:2;border:0;overflow:visible}.tekst{max-height:none}
- #gid{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
- #toast{bottom:calc(74px + env(safe-area-inset-bottom));width:max-content}
+ #gid{top:64px;right:12px;bottom:auto}
+ #gid.sv{top:10px;right:58px;border-radius:11px;box-shadow:none;background:none;border-color:transparent}.v-film #gid.sv{right:106px}#gid.sv .g0{height:36px;padding:0 9px;font-size:0;gap:0}#gid.sv .g0:before{content:"";width:9px;height:9px;margin-right:7px;border:1.5px solid var(--pick);border-radius:3px}#gid.sv .g0 small{font-size:13px}
+ #toast{bottom:calc(20px + env(safe-area-inset-bottom));width:max-content}
  .prosm{grid-template-columns:34px 1fr 34px;margin:0 -16px 16px}
 }
+@media(max-width:380px){.chips .btn{padding:0 7px;font-size:12.5px}.niz .btn{padding:0 7px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
