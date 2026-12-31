@@ -20,9 +20,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .demo em{font-style:normal;font-weight:550;margin-left:8px;padding-left:8px;border-left:1px solid rgb(255 255 255/.25)}
 /* итог */
 .skoro{display:none}
-.itog{display:flex;gap:26px;color:var(--quiet);font-size:14px;white-space:nowrap}.itog b{display:block;color:var(--ink);font-size:24px;font-weight:680;letter-spacing:-.03em;line-height:1.25}
-.films h1:has(+.itog){margin-bottom:14px}.films .itog{margin-bottom:30px}
-.vstup{display:flex;justify-content:space-between;align-items:center;gap:40px;max-width:824px;margin:0 auto 24px}.vstup h2{font-size:20px;font-weight:680;letter-spacing:-.03em;margin:0 0 5px}.vstup div>p{margin:0}.vstup div:first-child>p{color:var(--quiet);font-size:14px;line-height:1.5}.vstup a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--field-line)}
+.itog{display:flex;gap:24px;white-space:nowrap}
+.films h1:has(+.tih){margin-bottom:8px}.tih{color:var(--quiet);font-size:14px;margin:0 0 28px}
+.vstup{display:flex;justify-content:space-between;gap:32px;max-width:824px;margin:-8px auto 18px;color:var(--quiet);font-size:14px;line-height:1.45}.vstup h2,.itog b{display:block;margin:0 0 2px;color:var(--ink);font-size:17px;font-weight:650;letter-spacing:-.02em;line-height:1.4}.vstup p{margin:0}.vstup a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--field-line)}.vstup a:hover{color:var(--ink)}
 .ib{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;flex:none}
 .ib:hover{background:#191D28}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--field);font-weight:600;white-space:nowrap;transition:background .15s,border-color .15s}
@@ -206,7 +206,7 @@ textarea::placeholder,input::placeholder{color:#8d95aa}
 @media(max-width:860px){
  #top{padding:0 10px;gap:8px;height:56px}#top .put{display:none}#top .btn{padding:0 11px;font-size:14px}#top .bt{display:none}.vr span,[data-petlya]{display:none!important}
  .demo{font-size:11px;padding:4px 7px}.demo em{display:none}
- .skoro{display:inline}.vstup{display:block;margin:0 2px 18px}.vstup h2{font-size:19px}.vstup .itog{margin-top:13px}.itog{gap:22px}.itog b{font-size:21px}.films .itog{margin-bottom:22px}
+ .skoro{display:inline}.vstup{display:block;margin:-2px 2px 16px}.vstup .itog{margin-top:10px}.tih{margin-bottom:20px}
  .new{padding:18px 14px 110px}.hero{grid-template-columns:1fr;gap:14px;margin-bottom:28px}
  .hero:before{inset:-20px -14px;background:radial-gradient(80% 34% at 10% 22%,rgb(48 82 220/.42),transparent 72%),radial-gradient(80% 34% at 95% 74%,rgb(196 92 40/.36),transparent 72%)}
  .linza{min-height:0;height:0;border:0;overflow:hidden;margin-bottom:-14px;visibility:hidden}
